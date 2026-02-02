@@ -6,6 +6,11 @@ exec --no-startup-id "xcompmgr -c"
 # Disable screen saver
 exec --no-startup-id "xset s off && xset -dpms"
 
+# Continuously play a silent sound to stop HDMI outputs from going into a power-saving state,
+# causing a delay in sound when it starts playing again
+# --- requires sox to be installed ---
+exec --no-startup-id "play -q -n -c2 synth sin gain -100"
+
 # # Mute volume and set it to 0% on startup
 # exec --no-startup-id "amixer -D pulse sset Master 0%; amixer set Master mute"
 
@@ -32,8 +37,8 @@ bindsym XF86AudioPlay exec playerctl play-pause
 bindsym XF86AudioNext exec playerctl next
 bindsym XF86AudioPrev exec playerctl previous
 
-# Take screenshot on mod+alt+P
-bindsym $mod+Mod1+p exec --no-startup-id "flameshot gui"
+# Take screenshot on Print
+bindsym Print exec --no-startup-id "flameshot gui"
 
 # Rescan for wifi networks
 bindsym $mod+n exec --no-startup-id "nmcli device wifi rescan"
@@ -43,7 +48,7 @@ bindsym $mod+p exec --no-startup-id "dm-tool lock && systemctl suspend"
 bindsym $mod+Shift+p exec --no-startup-id "i3lock -tfi ~/Pictures/lock-screen.png"
 
 # Starting urxvt on startup
-exec --no-startup-id i3-msg "workspace 3; exec firefox; workspace 2; exec code; workspace 1; exec urxvt;"
+exec --no-startup-id i3-msg "workspace 5; exec spotify; workspace 3; exec firefox; workspace 2; exec code; workspace 1; exec urxvt;"
 
 # Enable workspace auto back and forth
 workspace_auto_back_and_forth yes

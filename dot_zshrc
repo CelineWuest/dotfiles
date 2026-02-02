@@ -140,12 +140,12 @@ export EDITOR="vim"
 export VISUAL="vim"
 export TERM="rxvt-unicode-256color"
 
-if [ "$TMUX" = "" ]; then 
+if [[ "$TMUX" = "" && "$TERM_PROGRAM" != "vscode" ]]; then
 	tmux attach -t 0 || tmux
 else
 	# Startup functions
 	clear
 	local pane_width=$(tmux display-message -p "#{pane_width}")
 	local pane_height=$(tmux display-message -p "#{pane_height}")
-	viu -w $(($pane_width / 2)) -h $(($pane_height / 2)) $(ls -d ~/Pictures/potd/* | sort -R | head -n1) # Show potd
+	viu --blocks -w $(($pane_width / 2)) -h $(($pane_height / 2)) $(ls -d ~/Pictures/potd/* | sort -R | head -n1) # Show potd
 fi
