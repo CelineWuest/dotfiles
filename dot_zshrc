@@ -131,6 +131,10 @@ alias clip='xclip -sel c'
 alias goch='go mod tidy && go vet ./... && staticcheck ./...'
 alias o='xdg-open'
 
+alias j8='export JAVA_HOME=~/.jdks/azul-1.8.0_482/; export PATH=$JAVA_HOME/bin:$PATH; java -version'
+alias j11='export JAVA_HOME=~/.jdks/azul-11.0.30/; export PATH=$JAVA_HOME/bin:$PATH; java -version'
+alias j21='export JAVA_HOME=~/.jdks/azul-21.0.10/; export PATH=$JAVA_HOME/bin:$PATH; java -version'
+
 # ENV vars
 export GOBIN=/home/celle/go/bin
 export KREWPATH=/home/celle/.krew/bin
@@ -140,7 +144,9 @@ export EDITOR="vim"
 export VISUAL="vim"
 export TERM="rxvt-unicode-256color"
 
-if [[ "$TMUX" = "" && "$TERM_PROGRAM" != "vscode" ]]; then
+source /usr/share/nvm/init-nvm.sh
+
+if [[ "$TMUX" = "" && "$TERM_PROGRAM" != "vscode" && "$TERMINAL_EMULATOR" != "JetBrains-JediTerm" ]]; then
 	tmux attach -t 0 || tmux
 else
 	# Startup functions

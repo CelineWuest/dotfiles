@@ -1,6 +1,12 @@
+{{- if eq .chezmoi.hostname "garlic" -}}
+[user]
+	email = celine.wuest@ergon.ch
+	name = celle
+{{- else if eq .chezmoi.hostname "onion" -}}
 [user]
 	email = celine.wuest0@gmail.com
 	name = CelineWuest
+{{- end }}
 [filter "lfs"]
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f

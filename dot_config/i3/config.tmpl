@@ -22,9 +22,15 @@ bindsym $mod+Ctrl+1 exec --no-startup-id "setxkbmap us"
 bindsym $mod+Ctrl+2 exec --no-startup-id "setxkbmap ch"
 
 # Setting Screen Layout
+{{- if eq .chezmoi.hostname "garlic" }}
+bindsym $mod+Mod1+1 exec --no-startup-id "~/.screenlayout/ergon_main.sh"
+bindsym $mod+Mod1+2 exec --no-startup-id "~/.screenlayout/ergon_home.sh"
+bindsym $mod+Mod1+3 exec --no-startup-id "~/.screenlayout/ergon.sh"
+{{- else if eq .chezmoi.hostname "onion" }}
 bindsym $mod+Mod1+1 exec --no-startup-id "~/.screenlayout/main.sh"
 bindsym $mod+Mod1+2 exec --no-startup-id "~/.screenlayout/home.sh"
 bindsym $mod+Mod1+3 exec --no-startup-id "~/.screenlayout/no.sh"
+{{- end }}
 
 # move focused workspace between monitors
 bindsym $mod+Shift+greater move workspace to output right
