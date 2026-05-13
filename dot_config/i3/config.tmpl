@@ -238,6 +238,7 @@ bar {
 	status_command ~/.config/i3/bumblebee-status/bumblebee-status \
 		-m layout nic disk:root cpu memory pulseout brightness battery date time \
 		-p nic.format="{state} - {ssid} {strength}" root.path=/ time.format="%H:%M:%S" date.format="%a, %d %b %Y" pulseout.limit=100 pulseout.percent_change=1 brightness.step=1 \
+		-p layout.interval=10s nic.interval=1m disk.interval=1h cpu.interval=10s memory.interval=10s pulseout.interval=10s brightness.interval=10s battery.interval=1m time.interval=1s \
 		-t gruvbox-powerline
 }
 #end of BAR SECTION
