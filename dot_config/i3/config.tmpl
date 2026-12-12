@@ -1,5 +1,11 @@
 set $mod Mod4
 
+assign [class="^URxvt$"] → 1
+assign [class="^(Code|idea)$"] → 2
+assign [class="^firefox$"] → 3
+assign [class="^discord$"] → 4
+for_window [class="^Spotify$"] move to workspace 5
+
 # Enable transparency
 exec --no-startup-id "xcompmgr -c"
 
@@ -54,7 +60,7 @@ bindsym $mod+p exec --no-startup-id "dm-tool lock && systemctl suspend"
 bindsym $mod+Shift+p exec --no-startup-id "i3lock -tfi ~/Pictures/lock-screen.png"
 
 # Starting urxvt on startup
-exec --no-startup-id i3-msg "workspace 5; exec spotify; workspace 3; exec firefox; workspace 2; exec code; workspace 1; exec urxvt;"
+exec --no-startup-id i3-msg "exec spotify; exec firefox; exec code; exec urxvt;"
 
 # Enable workspace auto back and forth
 workspace_auto_back_and_forth yes
